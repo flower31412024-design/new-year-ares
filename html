@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Для Тины, от девочек из Арес</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --tint: #fff6f6;
+      --text: #1c1919;
+      --muted: #5c5354;
+      --red: #b81d24;
+      --red-dark: #8f151b;
+      --border: #e7c9cb;
+      --border-soft: #f1dfe0;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-weight: 300;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .garland-wrap {
+      width: 100%;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--bg);
+    }
+
+    .garland-wrap svg {
+      display: block;
+      width: 100%;
+      height: 68px;
+    }
+
+    .bulb {
+      animation: glow 3.6s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .bulb.b2 { animation-delay: 0.9s; }
+    .bulb.b3 { animation-delay: 1.8s; }
+    .bulb.b4 { animation-delay: 2.7s; }
+
+    @keyframes glow {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header.hero {
+      padding: 56px 0 36px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 14px;
+      font-weight: 400;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(38px, 6vw, 60px);
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    .subtitle {
+      margin: 16px auto 0;
+      max-width: 580px;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 300;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .search-input {
+      flex: 1 1 260px;
+      max-width: 380px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 300;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--red);
+    }
+
+    .view-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      padding: 9px 16px;
+      border: 1px solid var(--red);
+      background: var(--bg);
+      color: var(--red);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 400;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn.active,
+    .btn:hover {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    .memories-section {
+      padding: 40px 0 56px;
+    }
+
+    .memories-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .memories-grid.list-mode {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .memory-card {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .memory-index {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: var(--red);
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+
+    .memory-text {
+      margin: 0;
+      white-space: pre-line;
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--text);
+    }
+
+    .memory-author {
+      border-top: 1px solid var(--border-soft);
+      padding-top: 12px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 18px;
+      color: var(--red-dark);
+    }
+
+    .cw-section {
+      margin: 12px 0 72px;
+      padding: 36px 32px;
+      border: 1px solid var(--border);
+      background: var(--tint);
+    }
+
+    .cw-head h2 {
+      margin: 0 0 8px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 400;
+      font-size: 36px;
+      color: var(--red);
+    }
+
+    .cw-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .cw-layout {
+      display: grid;
+      grid-template-columns: minmax(300px, 1.05fr) 1fr;
+      gap: 32px;
+      align-items: start;
+      margin-top: 28px;
+    }
+
+    .cw-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 36px);
+      background: var(--bg);
+      border: 1.5px solid var(--red);
+      width: fit-content;
+    }
+
+    .cw-cell {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border: 1px solid #e7d1d2;
+      background: var(--bg);
+    }
+
+    .cw-cell.empty {
+      background: #faf3f3;
+      border-color: #f3e4e5;
+    }
+
+    .cw-cell.key {
+      background: #ffe9ea;
+      outline: 2px solid var(--red);
+      outline-offset: -2px;
+      z-index: 1;
+    }
+
+    .cw-cell input {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 400;
+      text-transform: uppercase;
+      color: var(--text);
+      outline: none;
+    }
+
+    .cw-cell input:focus {
+      background: #fff;
+      box-shadow: inset 0 0 0 2px var(--red-dark);
+    }
+
+    .cw-num {
+      position: absolute;
+      top: 2px;
+      left: 3px;
+      font-size: 9px;
+      line-height: 1;
+      color: var(--red);
+      font-weight: 500;
+      pointer-events: none;
+    }
+
+    .cw-cell.ok {
+      background: #fff5f5;
+    }
+
+    .cw-cell.ok input {
+      color: var(--red-dark);
+      font-weight: 500;
+    }
+
+    .cw-cell.bad {
+      background: #f8d2d5;
+    }
+
+    .cw-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .cw-actions button {
+      padding: 9px 15px;
+      border: 1px solid var(--red);
+      background: var(--red);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 400;
+      cursor: pointer;
+    }
+
+    .cw-actions button.secondary {
+      background: var(--bg);
+      color: var(--red);
+    }
+
+    .cw-status {
+      margin-top: 10px;
+      min-height: 20px;
+      font-size: 13px;
+      color: var(--red-dark);
+    }
+
+    .cw-clues h3 {
+      margin: 0 0 8px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 23px;
+      color: var(--red);
+    }
+
+    .cw-clues ol {
+      margin: 0 0 20px;
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .cw-clues li {
+      margin-bottom: 6px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 40px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 820px) {
+      .memories-grid,
+      .cw-layout {
+        grid-template-columns: 1fr;
+      }
+      .cw-section {
+        padding: 24px 18px;
+      }
+    }
+
+    @media (max-width: 460px) {
+      .cw-grid {
+        grid-template-columns: repeat(10, 29px);
+      }
+      .cw-cell {
+        width: 29px;
+        height: 29px;
+      }
+      .cw-cell input {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="garland-wrap" aria-hidden="true">
+    <svg viewBox="0 0 1200 68" preserveAspectRatio="none">
+      <path d="M0,12 Q150,52 300,14 T600,14 T900,14 T1200,12" fill="none" stroke="#b81d24" stroke-width="1.4" />
+      <g class="bulb b1">
+        <circle cx="150" cy="34" r="5" fill="#b81d24" />
+        <circle cx="750" cy="34" r="5" fill="#b81d24" />
+      </g>
+      <g class="bulb b2">
+        <circle cx="300" cy="18" r="4.5" fill="#df6b70" />
+        <circle cx="900" cy="18" r="4.5" fill="#df6b70" />
+      </g>
+      <g class="bulb b3">
+        <circle cx="450" cy="34" r="5" fill="#8f151b" />
+        <circle cx="1050" cy="34" r="5" fill="#8f151b" />
+      </g>
+      <g class="bulb b4">
+        <circle cx="600" cy="18" r="4.5" fill="#f3c6c8" stroke="#b81d24" stroke-width="1" />
+        <circle cx="75" cy="24" r="4" fill="#df6b70" />
+      </g>
+    </svg>
+  </div>
+
+  <div class="container">
+    <header class="hero">
+      <div class="eyebrow">С Новым годом</div>
+      <h1>Для Тины, от девочек из Арес</h1>
+      <p class="subtitle">19 тёплых, смешных и настоящих воспоминаний — в том виде, в котором их написали.</p>
+    </header>
+
+    <div class="toolbar">
+      <input id="searchInput" class="search-input" type="search" placeholder="Поиск по имени или тексту..." aria-label="Поиск по воспоминаниям" />
+      <div class="view-buttons">
+        <button id="gridBtn" class="btn active" type="button">Сетка</button>
+        <button id="listBtn" class="btn" type="button">Лента</button>
+      </div>
+    </div>
+
+    <main class="memories-section">
+      <div id="memoriesGrid" class="memories-grid"></div>
+    </main>
+
+    <section id="crossword" class="cw-section">
+      <div class="cw-head">
+        <h2>Кроссворд</h2>
+        <p>7 вопросов по воспоминаниям об Арес. Выделенные красным клетки складывают имя <strong>ТИНА</strong>.</p>
+      </div>
+
+      <div class="cw-layout">
+        <div>
+          <div id="cw-grid" class="cw-grid" aria-label="Сетка кроссворда"></div>
+          <div class="cw-actions">
+            <button type="button" id="cw-check">Проверить</button>
+            <button type="button" id="cw-reveal" class="secondary">Показать ответы</button>
+            <button type="button" id="cw-clear" class="secondary">Очистить</button>
+          </div>
+          <div id="cw-status" class="cw-status"></div>
+        </div>
+
+        <div class="cw-clues">
+          <h3>По горизонтали:</h3>
+          <ol>
+            <li value="1"><strong>СОТНЯ</strong> — сериал, который смотрели в рейве.</li>
+            <li value="3"><strong>ИСПАНИЯ</strong> — сборная из футбольного вечера, где играли Испания и Аргентина.</li>
+            <li value="4"><strong>НАРУТО</strong> — персонаж, с которым Тина «ролила» в боте.</li>
+            <li value="6"><strong>МАЛИНА</strong> — ягода, которую любит Тина из «парных» воспоминаний.</li>
+          </ol>
+
+          <h3>По вертикали:</h3>
+          <ol>
+            <li value="2"><strong>ТИНА</strong> — имя человека, которому посвящён этот сайт.</li>
+            <li value="5"><strong>АРЕС</strong> — название сообщества, от девочек которого подарок.</li>
+            <li value="7"><strong>МАФИЯ</strong> — игра, где Тину быстро раскрывали или выносили.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <footer>Для Тины, от девочек из Арес</footer>
+  </div>
+
+  <script>
+    const memories = [
+      {
+        num: '01',
+        text: 'Одно из самых приятных воспоминаний с Тиной связано с парными. Когда у моей партнёрши возникли сложности, и я делала ассоциацию для всех. Я жутко торопилась и делала всё на скорую руку, а Тина не торопила. Я сильно переживала из-за того, что у других возможно получилось красивее, но Тина успокоила и сказала «Всё очень красиво, я люблю малину»',
+        author: 'Cr. Мэйли'
+      },
+      {
+        num: '02',
+        text: 'С теплотой вспоминаю тот вечер, когда мы вместе с арес решили вместе посмотреть фильм. Тогда это был первый раз когда я с вами пошла, поэтому он мне по особенному запомнился. Его предложила ты и он был очень поучительным и интересным и время от времени вспоминаю его. Было очень приятно разделить этот момент именно в такой компании.\nТина, с тобой всегда интересно проводить время, и я искренне ценю такие моменты',
+        author: 'Cr. Джоанна'
+      },
+      {
+        num: '03',
+        text: 'Тина в большинстве запомнилась как очень талантливый и креативный человек из-за интерактивов, так как это были наши первые контакты в целом. Мне нравится сидеть с ней ночами в гч и обсуюдать всякое, вспоминать сплетни, говорить про сериалы во время просмотров, играть в сломанный телефон, да и просто ебланить, она приятный человек в общении с золотыми руками',
+        author: 'Cr. Кай'
+      },
+      {
+        num: '04',
+        text: 'Моё самое яркое воспоминание, которым первым приходит в голову это общение в комм ещё до моего вступления в арес. Когда я участвовала в интерактивах и мы постоянно угорали в комм или я очень восхищалась работами твоими и оформлениями ассоциаций',
+        author: 'Cr. Дианa'
+      },
+      {
+        num: '05',
+        text: 'Моё любимое воспоминание с Тиной, это когда мы с Аресом смотрели футбол и болели за любимчиков. Она делала ставки м все просрала. В тот момент она шутила, что закроет семью, если Англия проиграет. В итоге, когда это случилось, она меня забанила',
+        author: 'Cr. Лесли'
+      },
+      {
+        num: '06',
+        text: 'Запомнился очень сильно момент, 12 июля, когда мы до 4 утра почти не спали и ржали с каваи тянок с девочками а потом пришла тина и разьебала мя в щепки со своим охае даттебае\nЯ тогда чуть от смеха не сдохла и не обоссалась \nА еще помню ее анекдот при инвалида типо живая недвижимость….я сдох',
+        author: 'Cr. Ксюша Зетман'
+      },
+      {
+        num: '07',
+        text: 'Помню как первый раз зашла в резерв и обосралась тины,потому что она ощущалась как человек,который в случае чего снесет мне ебало и вместе с ним все остальное,но оказалось шо она очень крутая 🥺',
+        author: 'Cr. Schuma'
+      },
+      {
+        num: '08',
+        text: 'На самом деле мне всегда больше запоминались игры: мафия, крокодил и другие. Помню как Тина постоянно была мирной и её сразу же выносили, или же как она была Доном и её сразу раскрывали. Было смешно наблюдать за тем, насколько быстро её раскрывали, и что она уже не удивлялась этому',
+        author: 'Cr. Шия'
+      },
+      {
+        num: '09',
+        text: 'Из воспоминаний о тине,я больше всего запомнила как в один прекрасный вечер под предлогом скуки мы нашли бот для ролки и тина начала ролить с наруто.кидала в чат скрины с вопросами как дальше ебаться с ним,а я с этого угарала',
+        author: 'cr. razi'
+      },
+      {
+        num: '10',
+        text: 'У меня прям ебанутые воспоминания с Тиной,когда мы смотрели сериал «Сотня» в рейве.\nЯ сидела в ахуе от каждого нового события,а она лишь устраивала пытки моего интереса и нервной системы',
+        author: 'Cr.Lera'
+      },
+      {
+        num: '11',
+        text: 'Мое воспоминание с тиной это наверное когда я два года настраивалась пойти на набор в арес решила упомянуть об этом в комментариях о наборе и она долго мне угрожала что не примет меня и разве что забанит на первой же чистке',
+        author: 'Cr. Ксюша (к17с)'
+      },
+      {
+        num: '12',
+        text: 'На первом моем наборе тина думала что я сносер и не хотела меня принимать',
+        author: 'Cr. Леша'
+      },
+      {
+        num: '13',
+        text: 'Из прикольного помню ночной разговор, где мы делились детскими историями. Тина рассказала нам о том, что когда она пасла коров, те начали бежать за ней, а она крича бежала по горам от этих коров. Одна из них хвостом еще ей по лицу дала.\nПотом мы даже стикер сделали\n\nCr. Daisy',
+        author: 'Cr. Daisy'
+      },
+      {
+        num: '14',
+        text: 'Из прикольного помню ночной разговор, где мы делились детскими историями. Тина рассказала нам о том, что когда она пасла коров, те начали бежать за ней, а она крича бежала по горам от этих коров. Одна из них хвостом еще ей по лицу дала.\nПотом мы даже стикер сделали\n\nCr. Daisy',
+        author: 'Cr. Daisy'
+      },
+      {
+        num: '15',
+        text: 'Когда Тина начала проводить в арес вопросы, актив был ну просто уебищным, и резко вижу вопрос «поцеловать бывшую или упасть с лестницы» , и с того момента я поняла, шо Тина и бывшие - это неразлучные вещи',
+        author: 'От Кати dB'
+      },
+      {
+        num: '16',
+        text: 'Самым теплым воспоминанием для меня будет наша встреча. Как ты побежала ко мне, как долго не могла поверить, что я настоящая. Для меня очень ценно, что ты бросила все свои дела и провела эти дни со мной. Мне безумно понравился твой подарок, по сей день все эти вещи я всегда с собой ношу. У нас не так много фотографий, но зато воспоминаний на всю жизнь. Мне было приятно, когда ты провела со мной до 7 утра в клубе, хотя ты не любишь такие места и громкую музыку. В эти дни я еще раз поняла, что сделала самый верный выбор, что выбрала тебя в качестве моей лучшей подруги. Я и поверить не могла, что мы реально встретимся спустя такое количество времени. Я тебя безумно люблю, пупс. Пускай следующий год станет годом наших совместных путешествий',
+        author: 'Cr. Laura'
+      },
+      {
+        num: '17',
+        text: 'Мое теперь любимое угарное воспоминание с Тиной это как она наебывала меня в том, что отношения в Арес запрещены между участниками, я ей верила, И она ПРОДОЛЖАЛА меня наебывать.',
+        author: 'Cr:Cortez'
+      },
+      {
+        num: '18',
+        text: 'наверное одно из самых ярких воспоминаний это когда мы сидели с тиной и еще несколькими девочками в гч  и я им рассказывала про все ситуации связанные с неком миссис М, до сих пор помню ее реакцию на все это ахааха',
+        author: 'Cr. Соня sn'
+      },
+      {
+        num: '19',
+        text: 'Самое запоминающее было когда я два года назад пришла в Арес, через месяц вышла, но появлялась в канале временами с оформлением удаленного аккаунта она сразу понимала, что это именно я',
+        author: 'Cr. Саби'
+      }
+    ];
+
+    const gridEl = document.getElementById('memoriesGrid');
+    const searchInput = document.getElementById('searchInput');
+    const gridBtn = document.getElementById('gridBtn');
+    const listBtn = document.getElementById('listBtn');
+
+    function renderMemories(filter = '') {
+      const q = filter.trim().toLowerCase();
+      const filtered = memories.filter(m =>
+        !q || m.text.toLowerCase().includes(q) || m.author.toLowerCase().includes(q) || m.num.includes(q)
+      );
+
+      gridEl.innerHTML = filtered.map(m => `
+        <article class="memory-card">
+          <div>
+            <div class="memory-index">ВОСПОМИНАНИЕ ${m.num}</div>
+            <p class="memory-text">${m.text.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>
+          </div>
+          <div class="memory-author">${m.author.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>
+        </article>
+      `).join('');
+    }
+
+    searchInput.addEventListener('input', e => renderMemories(e.target.value));
+    gridBtn.addEventListener('click', () => {
+      gridEl.classList.remove('list-mode');
+      gridBtn.classList.add('active');
+      listBtn.classList.remove('active');
+    });
+    listBtn.addEventListener('click', () => {
+      gridEl.classList.add('list-mode');
+      listBtn.classList.add('active');
+      gridBtn.classList.remove('active');
+    });
+
+    renderMemories();
+
+    (function initCrossword() {
+      const ROWS = 7;
+      const COLS = 10;
+      const words7 = [
+        { num: 1, dir: 'h', r: 1, c: 1, word: 'СОТНЯ' },
+        { num: 2, dir: 'v', r: 1, c: 3, word: 'ТИНА' },
+        { num: 3, dir: 'h', r: 2, c: 3, word: 'ИСПАНИЯ' },
+        { num: 4, dir: 'h', r: 3, c: 3, word: 'НАРУТО' },
+        { num: 5, dir: 'v', r: 2, c: 6, word: 'АРЕС' },
+        { num: 6, dir: 'h', r: 5, c: 1, word: 'МАЛИНА' },
+        { num: 7, dir: 'v', r: 0, c: 8, word: 'МАФИЯ' }
+      ];
+
+      const keyCoords = new Set(['1,3', '2,3', '3,3', '4,3']);
+      const map = new Map();
+
+      for (const w of words7) {
+        for (let i = 0; i < w.word.length; i++) {
+          const r = w.dir === 'h' ? w.r : w.r + i;
+          const c = w.dir === 'h' ? w.c + i : w.c;
+          const key = `${r},${c}`;
+          const existing = map.get(key) || { letter: w.word[i], num: null };
+          if (i === 0 && !existing.num) existing.num = w.num;
+          map.set(key, existing);
+        }
+      }
+
+      const cwGrid = document.getElementById('cw-grid');
+      const inputs = new Map();
+
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const key = `${r},${c}`;
+          const data = map.get(key);
+          const cell = document.createElement('div');
+
+          if (!data) {
+            cell.className = 'cw-cell empty';
+          } else {
+            cell.className = 'cw-cell' + (keyCoords.has(key) ? ' key' : '');
+            if (data.num) {
+              const numSpan = document.createElement('span');
+              numSpan.className = 'cw-num';
+              numSpan.textContent = data.num;
+              cell.appendChild(numSpan);
+            }
+            const inp = document.createElement('input');
+            inp.maxLength = 1;
+            inp.dataset.answer = data.letter;
+            inp.setAttribute('aria-label', `Клетка ${r + 1}, ${c + 1}`);
+            inp.addEventListener('input', () => {
+              inp.value = inp.value.toUpperCase().replace(/[^А-ЯЁ]/g, '');
+              cell.classList.remove('ok', 'bad');
+            });
+            cell.appendChild(inp);
+            inputs.set(key, { cell, inp });
+          }
+          cwGrid.appendChild(cell);
+        }
+      }
+
+      const statusEl = document.getElementById('cw-status');
+
+      document.getElementById('cw-check').addEventListener('click', () => {
+        let allOk = true;
+        let filled = 0;
+        inputs.forEach(({ cell, inp }) => {
+          const val = inp.value.trim().toUpperCase();
+          if (val) filled++;
+          cell.classList.remove('ok', 'bad');
+          if (val === inp.dataset.answer) {
+            cell.classList.add('ok');
+          } else {
+            allOk = false;
+            if (val) cell.classList.add('bad');
+          }
+        });
+        statusEl.textContent = filled === inputs.size && allOk
+          ? 'Всё верно — имя ТИНА собрано.'
+          : 'Проверь клетки: красной заливкой отмечены ошибки.';
+      });
+
+      document.getElementById('cw-reveal').addEventListener('click', () => {
+        inputs.forEach(({ cell, inp }) => {
+          inp.value = inp.dataset.answer;
+          cell.classList.remove('bad');
+          cell.classList.add('ok');
+        });
+        statusEl.textContent = 'Ответы заполнены.';
+      });
+
+      document.getElementById('cw-clear').addEventListener('click', () => {
+        inputs.forEach(({ cell, inp }) => {
+          inp.value = '';
+          cell.classList.remove('ok', 'bad');
+        });
+        statusEl.textContent = '';
+      });
+    })();
+  </script>
+</body>
+</html>
